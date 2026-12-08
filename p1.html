@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Growing and Shrinking Text</title>
+</head>
+
+<body>
+
+    <h2 id="message" style="text-align:center;">
+        BMS Institute of Technology
+    </h2>
+
+    <script>
+        let size = 5;
+        let growing = true;
+
+        let text = document.getElementById("message");
+
+        let timer = setInterval(function() {
+
+            text.style.fontSize = size + "pt";
+
+            if (growing) {
+                text.style.color = "red";
+                size++;
+
+                if (size > 50) {
+                    growing = false;
+                    size = 50;
+                }
+            }
+            else {
+                text.style.color = "blue";
+                size--;
+
+                if (size < 5) {
+                    clearInterval(timer);
+                }
+            }
+
+        }, 100);
+    </script>
+
+</body>
+</html>
